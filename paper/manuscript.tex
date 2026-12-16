@@ -1,0 +1,230 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.05in,headheight=14pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Optimal Competitive Ratios for Preemptive Online Scheduling with Bounded Processing Times and Variable Machine Availability},pdfauthor={Michael Haislip},pdfsubject={Online scheduling and competitive analysis}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\CR}{\mathrm{CR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\LR}{\mathrm{LRPT}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\textsc{Online scheduling with variable machine availability}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Optimal Competitive Ratios for Preemptive\\[3pt]
+Online Scheduling with Bounded Processing\\[3pt]
+Times and Variable Machine Availability\par}
+\vspace{12pt}
+{\large Michael Haislip}\\[3pt]
+{\small Research initiator and coordinator}\\
+{\small\href{mailto:michael.haislip.research@gmail.com}{michael.haislip.research@gmail.com}}
+\end{center}
+\begin{abstract}
+We study total completion time for independent jobs available at time zero on identical parallel machines. The number of available machines may change at each integer time and is revealed one slot at a time. For known integer processing times between 1 and $D$, the optimal competitive ratio over arbitrary finite job sets and machine counts is exactly $D$. This holds for deterministic algorithms and for randomized algorithms against an oblivious adversary, both with arbitrary preemption and with whole-slot service. Running the longest remaining jobs for one slot gives the upper bound, even against a comparator that preempts within slots. For the lower bound, two fixed availability sequences force a tradeoff between completing short jobs and preparing long jobs for a brief recovery. Only lengths 1 and $D$ are needed. Consequently, no uniform constant is possible for unrestricted positive integer lengths.
+\end{abstract}
+\noindent{\small\textbf{Keywords}\quad Online scheduling, competitive analysis, machine availability, total completion time.\\[2pt] \textbf{MSC 2020}\quad 68W27, 90B35.}
+\section{Introduction}
+Suppose a scheduler can finish a short job now or start a long one. If only one machine remains available, completing the short job reduces the queue immediately. If many machines return for just one slot, the scheduler may wish it had started the long job instead. A single job cannot exploit two machines at once. Capacity lost during a brief recovery can therefore leave work stranded on a serial tail.
+
+This choice is the basis of Schwarz's two-length lower bound~\cite[Theorem 2.2.1]{schwarz}. We determine the exact price of unknown future capacity for every integer processing-time bound $D$. The worst-case factor grows linearly with $D$, even if the scheduler knows the complete job list and randomizes its decisions.
+
+The upper bound uses a familiar makespan rule for a different objective. At each integer time, run the longest remaining jobs for one whole slot. We compare the work left at integer boundaries, then charge those samples to the actual completion times of an arbitrary preemptive schedule. This gives a per-job weighted comparison that can be substantially smaller than $D$ times the comparator's cost.
+
+\newpage
+\section{Background and model}
+\paragraph{Prior results.}
+Diedrich and Schwarz~\cite[Theorem 1]{framework} obtained a deterministic lower bound of $8/7$ with three machines and lengths $1,2,2$. Diedrich, Jansen, Schwarz and Trystram~\cite[Theorem 3, p.~55]{survey} already state the lower bound of two for lengths one and two. They cite U.~M.~Schwarz and F.~Diedrich, \emph{Scheduling algorithms for random machine profiles}, as an unpublished manuscript (reference 61). We could not examine that manuscript. Schwarz's dissertation~\cite[pp.~22--28]{schwarz} gives the construction and limiting argument. At $D=2$ our two inputs are precisely his patterns.
+
+Variable-profile scheduling and longest-first rules have a substantial history~\cite{liu}. In particular, Albers and Schmidt~\cite[proof of Lemma 2]{albers} compare prefix sums of sorted residuals, and Schwarz~\cite[Lemma 2.3.12]{schwarz} uses related inequalities for makespan. We use this comparison technique at integer thresholds. The step that connects it to total completion time is a bound on the sum of the residual samples of each job. In the works examined we did not locate a matching upper bound for the present objective or the exact general-$D$ result against an oblivious adversary. This is a limited comparison, and priority remains uncertain.
+
+\paragraph{Inputs and information.}
+Fix an integer $D\ge1$. All $n\ge1$ independent jobs are released at time zero. The machine count $m\ge1$ and all processing requirements $p_j\in\{1,\dots,D\}$ are known. At each integer $t\ge0$, the scheduler learns $c_t\in\{1,\dots,m\}$ for $[t,t+1)$, with no information about later capacities. Machines are identical and run at unit speed. Capacity may rise or fall arbitrarily at boundaries.
+
+Execution is measurable. A job runs on at most one machine at a time and each machine runs at most one job. Idling is allowed. Preemption and migration are free, with all service retained. In model $\mathrm{pre}$ both schedules may switch at arbitrary real times. In model $\mathrm{slot}$ each assignment occupies a whole slot. The cost $F=\sum_j C_j$ uses actual completion times and is infinite if a job never finishes. Let $\OPT_q(I)$ be the infimum cost with the entire input known under the same model $q$. It is positive and finite since at least one machine is always available.
+
+For $\mathcal K$ the deterministic or randomized online rules, define
+\[
+ \CR_{\mathcal K}^{q}(D)=\inf_{A\in\mathcal K}\ \sup_{m,n\ge1}\ \sup_{I\text{ of size }(m,n)}
+  \frac{\E F_A(I)}{\OPT_q(I)} .
+\]
+The input is fixed independently of the rule's random choices. The expectation is redundant for a deterministic rule.
+\begin{theorem}\label{thm:main}
+For each positive integer $D$,
+\[
+ \CR_{\rm det}^{\rm pre}(D)=\CR_{\rm rand}^{\rm pre}(D)
+ =\CR_{\rm det}^{\rm slot}(D)=\CR_{\rm rand}^{\rm slot}(D)=D.
+\]
+No smaller factor works even with an additive constant independent of the input.
+\end{theorem}
+
+\newpage
+\section{Residual profiles and the upper bound}
+Write $L$ for slotwise longest remaining processing time first (LRPT). At time $t$ it selects up to $c_t$ unfinished jobs with largest residuals, filling as many machines as possible. It runs those jobs throughout the slot, breaking ties in a fixed order. Its boundary residuals are integers. The rule makes progress in every nonempty slot and finishes in at most $\sum_j p_j$ slots.
+
+For a residual vector $r$ and integer $h\ge0$, put
+\[
+ E_h(r)=\sum_j (r_j-h)_+,\qquad x_+=\max\{x,0\}.
+\]
+Thus $E_0$ is total work. If $r$ is sorted in descending order, $E_h$ is the maximum over $\ell$ of the sum of the largest $\ell$ entries minus $\ell h$, including $\ell=0$.
+
+\begin{lemma}\label{lem:profile}
+At each integer $t$ and integer threshold $h\ge0$, the residuals of $L$ and any feasible schedule $S$ on the same input satisfy
+$E_h(r^L(t))\le E_h(r^S(t))$.
+\end{lemma}
+\begin{proof}
+In a slot of capacity $c$, let $x_j$ be the service given to job $j$, so $0\le x_j\le\min\{1,r_j\}$ and $\sum_j x_j\le c$. For $r'=r-x$,
+\[
+ E_h(r)-E_h(r')=\sum_j\min\{x_j,(r_j-h)_+\}
+ \le\min\{c,E_h(r)-E_{h+1}(r)\}.
+\]
+The second bound follows termwise from
+$\min\{1,(r_j-h)_+\}=(r_j-h)_+-(r_j-h-1)_+$.
+Hence
+\begin{equation}\label{eq:step}
+ E_h(r')\ge\max\{E_h(r)-c,E_{h+1}(r)\}.
+\end{equation}
+For $L$, the difference $E_h-E_{h+1}$ counts jobs longer than $h$. The rule runs as many of them as possible, each decreasing $E_h$ by one. Thus equality holds in~\eqref{eq:step} for all integer thresholds simultaneously. The right side is nondecreasing in both profile entries. Induction from the common initial state proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:charge}
+For every feasible comparator $S$, even with within-slot preemption,
+\[
+ F_L\le\sum_j p_j C_j^S\le D F_S.
+\]
+\end{lemma}
+\begin{proof}
+Assume $S$ finishes. At every boundary each unfinished job of $L$ has at least one unit left. Since $L$ finishes only at boundaries, the number $N_L(t)$ unfinished at $t$ gives
+\[
+ F_L=\sum_{t\ge0}N_L(t)\le\sum_{t\ge0} E_0(r^L(t))
+ \le\sum_j\sum_{t\ge0}r_j^S(t).
+\]
+For a job of size $p$ completing at $C=a+\theta$ with $a=\lfloor C\rfloor$, the first $a$ samples are at most $p$ each. The sample at $a$ is at most $\theta$ by unit speed, and all later samples vanish. Its charge is at most $ap+\theta\le pC$ since $p\ge1$. Sum over jobs.
+\end{proof}
+
+Taking the offline infimum proves the upper bound in both models. It also settles $D=1$, since every realized schedule costs at least the offline infimum.
+
+\newpage
+\section{Two fixed continuations}\label{sec:pair}
+Let $D\ge2$, $k\ge1$ and $T=D-1$. There are $m=n=Dk$ machines and jobs, with $k$ long jobs of length $D$ and $(D-1)k$ short jobs of length one. Consider the following two inputs, extending Schwarz's construction~\cite{schwarz}.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Available machines & $[0,T)$ & $[T,D)$ & $[D,\infty)$\\
+\midrule
+$A$ (brief recovery) & $k$ & $Dk$ & $1$\\
+$B$ (serial continuation) & $k$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the same random tape on the two inputs. The histories coincide until $T$, so the total short-job service $P$ before $T$ is common to both runs. It counts partial service, with $0\le P\le(D-1)k$. No long job can finish by $T$. Write $F_A,F_B$ for the online costs. For any schedule with unfinished count $N(t)$,
+\[
+ F=\int_0^\infty N(t)\,dt,
+\]
+by summing the indicators of the intervals $[0,C_j)$.
+
+\subsection{Input A forces work on the long jobs}
+Offline, run every long job throughout the prefix, then run all jobs in parallel during the recovery slot. This gives $\OPT_A\le D^2k$. Equality is unnecessary and can fail. For $D=3$, $k=1$, run one short job first, the long job next, both remaining jobs in the third slot, and the long job in the fourth. The cost is $1+3+4=8<9$.
+
+Online, at most $(D-1)k-P$ service went to long jobs before $T$. Their residual work is at least $k+P$. They can use only $k$ units in the recovery slot, regardless of how often they are interrupted. Thus at time $D$ at least $P$ work remains. After another $u$ units of serial service, each unfinished job accounts for at most $D$ of the remaining work, so
+\begin{equation}\label{eq:A}
+ F_A\ge\int_0^P\frac{P-u}{D}\,du=\frac{P^2}{2D}.
+\end{equation}
+
+\subsection{Input B rewards early completion of short jobs}
+Offline, finish $k$ short jobs in each prefix slot, then the long jobs serially. Thus
+\begin{equation}\label{eq:offline}
+ \OPT_B\le B_k=\frac{kD(D-1)}2+k(D-1)+\frac{Dk(k+1)}2 .
+\end{equation}
+Of any $i$ jobs completed by $T+u$, each long job required at least one unit after $T$ and each short job required one minus its prefix service. Even including jobs completed before $T$, they required at least $i-P$ after $T$. Only $u$ was available. Hence
+\begin{equation}\label{eq:B}
+ F_B\ge\int_0^{Dk-P}(Dk-P-u)\,du=\frac{(Dk-P)^2}{2}.
+\end{equation}
+
+\newpage
+\section{Randomization and the limiting ratio}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Suppose a randomized rule satisfies $\E F(I)\le R\OPT(I)+b$ on every fixed input with $0\le R<D$ and fixed $b\ge0$. A negative allowance or factor could be increased to zero. The guarantee implies finite expected cost on each input and hence termination almost surely on both. From~\eqref{eq:A},
+\[
+ (\E P)^2\le\E P^2\le 2D(RD^2k+b).
+\]
+In particular $\E P=O(\sqrt{k})$ with $D,R,b$ fixed. Applying~\eqref{eq:B} on the second input gives
+\[
+ RB_k+b\ge\E F_B\ge \frac{D^2k^2}{2}-Dk\,\E P
+ \ge \frac{D^2k^2}{2}-O(k^{3/2}).
+\]
+Divide by $k^2$ and let $k$ grow. Since $B_k/k^2\to D/2$, we obtain $R\ge D$.
+
+If both fixed inputs satisfied the guarantee for every $k$, the inequalities would contradict $R<D$. Thus for some $k$ at least one fixed input violates the guarantee. Neither continuation depends on the observed random tape. Deterministic rules are a special case. The offline witnesses use whole slots, and the lower estimates allow arbitrary preemption. Together with Lemma~\ref{lem:charge} this proves all four equalities.
+\end{proof}
+
+\begin{corollary}
+There is no uniform finite competitive ratio for unrestricted positive integer lengths, even in expectation with an instance-independent additive constant.
+\end{corollary}
+\begin{proof}
+Choose an integer $D$ larger than the proposed ratio and restrict the algorithm to the preceding family. Even a rule told this $D$ cannot achieve that ratio.
+\end{proof}
+
+\paragraph{A finite-family estimate.}
+For the strict ratio take $b=0$. Fix any rule, possibly randomized, and use the same two inputs. If the expected ratio on $A$ is at most $D$, then~\eqref{eq:A} gives $\E P\le\sqrt{2}\,D^2\sqrt{k}$. Apply Jensen's inequality to~\eqref{eq:B} and use $Dk-P\ge0$ to obtain
+\begin{equation}\label{eq:rate}
+ \max\left\{\frac{\E F_A}{\OPT_A},\frac{\E F_B}{\OPT_B}\right\}
+ \ge \frac{\pos{Dk-\sqrt{2}\,D^2\sqrt{k}}^2}{2B_k}.
+\end{equation}
+The right side is at most $D$, so the bound also holds when the ratio on $A$ exceeds $D$. Dividing numerator and denominator by $k^2$ shows that this guarantees at least $D-O_D(k^{-1/2})$ for fixed $D$. We have no matching lower bound on the gap.
+
+\paragraph{Capacity convention.}
+If the machine count must be attained, restore all machines on both inputs at $D+Dk$. Both offline schedules finish by then. The integrals in~\eqref{eq:A} and~\eqref{eq:B} end by that time as well. The proof uses no assumption about capacity beyond those intervals.
+
+\newpage
+\section{Formal verification and reproducibility}
+The companion repository contains a Lean~4 verification of the central theorem and the stated corollaries within a residual-trajectory model. The analytical argument above stands independently of the code.
+
+\paragraph{Scope.}
+The theorem \texttt{OnlineScheduling.scheduling} in \texttt{Ratio.lean} states all four equalities. The formal competitive values take an infimum over admissible rules and a supremum over nonempty finite inputs. Extended nonnegative costs allow divergent expectations. A failed run has infinite cost. The tape law is arbitrary. The offline benchmark is the infimum over feasible trajectories for the corresponding service model. The lower-bound proofs allow a larger policy class that need only agree at slot boundaries on common histories. The upper-bound witness agrees throughout each revealed slot.
+
+\paragraph{Proof correspondence.}
+The formal proof of the serial estimates uses a finite sum. At the start of a serial tail, assign weights $0\le w_i\le L$ bounded by the respective residuals. The jobs finished by time $C_i$ have total weight at most $C_i$, since all their residual service must fit on one machine after the tail begins. Jobs already finished have weight zero. Charging each pair to the later completion, allowing ties twice, gives
+\[
+ \left(\sum_i w_i\right)^2
+ \le 2\sum_i w_i\!\!\sum_{j:C_j\le C_i}\!\! w_j
+ \le 2L\sum_i C_i.
+\]
+For $A$ take the residuals at $D$ and $L=D$. For $B$ take the residuals at $T$ capped at one, whose sum is $Dk-P$. These choices recover~\eqref{eq:A} and~\eqref{eq:B}. Completing a square for $\lambda\ge0$ gives
+\[
+ \lambda(Dk)^2\le(\lambda+1)(2\lambda D F_A+2F_B).
+\]
+Integrating this inequality on the common tape space yields a finite contradiction for sufficiently large $k$. The checked rate estimate uses $\lambda=\sqrt{k}$ and the lower bound $\max\{0,D-C(D)/\sqrt{k}\}$, where $C(D)=D+2(2D^3+D^2+2D)+1$. It verifies the one-sided order in~\eqref{eq:rate} with a different explicit coefficient.
+
+\paragraph{Two interfaces outside Lean.}
+First, busy times for each job can be read from a measurable machine assignment. Conversely, assign the active jobs in index order to distinct available machines. Each possible active set occurs on a measurable set of times, so the assignment is measurable and free migration permits changes. Second, a real online scheduler with a fixed random source has identical service histories on identical revealed prefixes. Its boundary residuals therefore satisfy the agreement property used in the lower bound. Both interpretations were independently reviewed with AI assistance. Neither correspondence is itself machine-checked.
+
+\newpage
+\section{Evidence and limitations}
+\paragraph{Finite games.}
+For the balanced whole-slot jobs with $D=2$, the companion gives deterministic policies and adversarial trees for $2\le k\le7$. For example, the exact ratio falls from $31/25$ at $k=6$ to $88/71$ at $k=7$. The difference is $1/1775$. The supremum in Theorem~\ref{thm:main} requires no monotonicity in instance size. These separate computer checks give neither a fractional finite-game value nor an optimality claim at fixed $m$.
+
+\paragraph{Reproduction.}
+The proof files and reproduction instructions are available in the GitHub repository \href{https://github.com/michaelhaislip/online-scheduling/tree/35382e888e4a9617c6da425492f8417f206d2f1f}{\texttt{michaelhaislip/online-scheduling}}, proof snapshot \texttt{35382e888e4a}. It pins Lean~4.36.0 and Mathlib revision \texttt{fc4f59e577fe}. The 13 modules compiled in a clean replay. All 73 recorded axiom reports list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The sources use no \texttt{sorry}, \texttt{admit} or custom axioms. An independent AI-assisted audit rebuilt the original formalization from source and compared it with the analytical proof before the mechanical namespace change. The checked claims do not extend to the entire manuscript or the separate finite-game software.
+
+\paragraph{Contributions and AI assistance.}
+Michael Haislip initiated and coordinated the investigation, directed its scope and makes publication decisions. OpenAI Codex and Anthropic Claude contributed substantially to mathematical discovery, analytical proof development, computational experiments and manuscript preparation. Codex produced the Lean proofs. Separate AI-assisted reviews challenged the mathematics, suggested revisions and checked correspondence and reproducibility. These checks were not human peer review. No personal mathematical verification by the coordinator is claimed.
+
+\medskip\noindent{\small This manuscript is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

@@ -1,0 +1,8 @@
+# Publication checks
+
+* The publication copy's 13 Lean files and 73 axiom reports matched the audited versions after reversing the namespace substitution and normalizing line endings. The dependency lock was checked against all nine installed Git revisions. No project axiom declaration, proof placeholder or native decision tactic appeared in the Lean sources.
+* The clean Lean replay used the precompiled dependency cache and an empty project output directory. The pinned toolchain, imports and commands are in the [formal guide](../formal/README.md). No new audit was commissioned.
+* Python 3.13.15 checked all seven archived finite games. Four separate fractional-grid and regression checks passed. The expensive exploratory searches were not repeated.
+* The manuscript compiled with pdfLaTeX and BibTeX to seven pages without unresolved references or box warnings. The submission variant replaced the bibliography commands with the generated bibliography and compiled without BibTeX. All seven page renderings matched the original at 108 dpi. Each page was inspected. No proof source or software is needed to compile the manuscript.
+* The published citation records were compared with the existing research notes and Crossref metadata. The dissertation identifier was checked against the German National Library record. The unpublished manuscript was not available for inspection. The citation file passed the Citation File Format 1.2.0 schema.
+* Public documents are edited records, without local paths or personal review labels. The project contact is intentionally public. The links to the companion proof snapshot require that the repository history be made available.

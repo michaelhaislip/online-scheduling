@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Cite the manuscript and the exact companion revision used. Michael Haislip initiated and coordinated this AI-assisted work."
+type: software
+title: "Optimal Competitive Ratios for Preemptive Online Scheduling with Bounded Processing Times and Variable Machine Availability"
+authors:
+  - family-names: Haislip
+    given-names: Michael
+    email: michael.haislip.research@gmail.com
+repository-code: "https://github.com/michaelhaislip/online-scheduling"
+abstract: "We study total completion time for independent jobs available at time zero on identical parallel machines. The number of available machines may change at each integer time and is revealed one slot at a time. For known integer processing times between 1 and D, the optimal competitive ratio over arbitrary finite job sets and machine counts is exactly D. This holds for deterministic algorithms and for randomized algorithms against an oblivious adversary, both with arbitrary preemption and with whole-slot service. Running the longest remaining jobs for one slot gives the upper bound, even against a comparator that preempts within slots. For the lower bound, two fixed availability sequences force a tradeoff between completing short jobs and preparing long jobs for a brief recovery. Only lengths 1 and D are needed. Consequently, no uniform constant is possible for unrestricted positive integer lengths."
+keywords:
+  - online scheduling
+  - competitive analysis
+  - machine availability
+  - preemption
+  - total completion time
+license:
+  - MIT
+  - CC-BY-4.0
+  - CC0-1.0
