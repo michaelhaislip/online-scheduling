@@ -1,0 +1,20 @@
+Licensing by file type
+
+Michael Haislip grants these permissions to the extent of rights held or
+authorized. These notices do not assert exclusive rights over mathematical
+facts. No third-party material is relicensed.
+
+* Manuscript (including TeX and PDF), explanatory text, original research
+  records, audit summaries, certificates and original datasets: CC BY 4.0.
+  https://creativecommons.org/licenses/by/4.0/
+* Original Python software, Lean proof sources and package configuration: MIT.
+* Original factual release metadata, including CITATION.cff, citation.bib and
+  dependency revision metadata: CC0 1.0 to the extent applicable.
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+See LICENSES/ for the license texts. Attribute the work by title to Michael
+Haislip, project initiator and coordinator. Retain the AI contribution
+disclosure when describing the research. Contact michael.haislip.research@gmail.com.
+
+Dependencies, cited works, embedded fonts and license texts retain their
+own terms. See THIRD_PARTY_NOTICES.md.

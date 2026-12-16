@@ -1,0 +1,46 @@
+name = "OnlineScheduling"
+defaultTargets = ["Profile","Upper","Witness","Tail","Family","Offline","Lower","Expectation","Randomized","Service","Ratio","Unbounded","Rate"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Profile"
+
+[[lean_lib]]
+name = "Upper"
+
+[[lean_lib]]
+name = "Witness"
+
+[[lean_lib]]
+name = "Tail"
+
+[[lean_lib]]
+name = "Family"
+
+[[lean_lib]]
+name = "Offline"
+
+[[lean_lib]]
+name = "Lower"
+
+[[lean_lib]]
+name = "Expectation"
+
+[[lean_lib]]
+name = "Randomized"
+
+[[lean_lib]]
+name = "Service"
+
+[[lean_lib]]
+name = "Ratio"
+
+[[lean_lib]]
+name = "Unbounded"
+
+[[lean_lib]]
+name = "Rate"
