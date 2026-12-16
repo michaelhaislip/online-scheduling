@@ -1,6 +1,8 @@
 # Optimal Competitive Ratios for Preemptive Online Scheduling with Bounded Processing Times and Variable Machine Availability
 
-[Read the paper](paper/manuscript.pdf) · [LaTeX](paper/manuscript.tex) · [Principal theorem](formal/Ratio.lean) · [Verification guide](formal/README.md) · [Finite certificates](computational/README.md)
+**Hexagon preprint** · [hexagon:2612.03023v1](https://hexagonmath.org/2612.03023v1) · [PDF](https://hexagonmath.org/pdf/2612.03023v1) · 16 December 2026
+
+[Repository PDF](paper/manuscript.pdf) · [LaTeX](paper/manuscript.tex) · [Principal theorem](formal/Ratio.lean) · [Verification guide](formal/README.md) · [Finite certificates](computational/README.md)
 
 All jobs are known at time zero. At each integer time the scheduler learns how many identical machines are available for the next slot, with no advance notice of later changes. How much does knowing the future help when the objective is total completion time?
 
@@ -30,7 +32,7 @@ The [computational guide](computational/README.md) covers policy synthesis, mini
 
 Lean verified the central theorem and the identified corollaries within the documented model. Two independently reviewed arguments remain in prose. One translates measurable job-service sets to and from labeled machine assignments. The other relates real online algorithms to the formal policy classes. The manual bound and the Lean bound use different explicit constants for the same one-sided order. The finite-game software and the manuscript as a whole are outside the Lean claim.
 
-The [proof snapshot](https://github.com/michaelhaislip/online-scheduling/tree/35382e888e4a9617c6da425492f8417f206d2f1f) identifies the exact sources cited in the manuscript. This repository includes the preprint directly. No external preprint identifier is assigned in this version.
+The [proof snapshot](https://github.com/michaelhaislip/online-scheduling/tree/35382e888e4a9617c6da425492f8417f206d2f1f) identifies the exact sources cited in the manuscript.
 
 ## Attribution and reuse
 

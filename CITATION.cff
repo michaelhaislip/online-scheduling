@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the manuscript and the exact companion revision used. Michael Haislip initiated and coordinated this AI-assisted work."
+message: "Cite the Hexagon preprint (hexagon:2612.03023v1) and the exact companion revision used. Michael Haislip initiated and coordinated this AI-assisted work."
 type: software
 title: "Optimal Competitive Ratios for Preemptive Online Scheduling with Bounded Processing Times and Variable Machine Availability"
 authors:
@@ -18,3 +18,20 @@ license:
   - MIT
   - CC-BY-4.0
   - CC0-1.0
+preferred-citation:
+  type: report
+  title: "Optimal Competitive Ratios for Preemptive Online Scheduling with Bounded Processing Times and Variable Machine Availability"
+  authors:
+    - family-names: Haislip
+      given-names: Michael
+  institution:
+    name: Hexagon
+  number: "hexagon:2612.03023v1"
+  year: 2026
+  month: 12
+  date-published: "2026-12-16"
+  url: "https://hexagonmath.org/2612.03023v1"
+  identifiers:
+    - type: url
+      value: "https://hexagonmath.org/pdf/2612.03023v1"
+      description: "Preprint PDF, version 1"
